@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>Tim's Wishlist 2026</title>
+    <style>
+        /* 基础视觉风格 */
+        :root { --bg: #0f172a; --card: #1e293b; --accent: #38bdf8; }
+        body { background: var(--bg); color: #f8fafc; font-family: 'Segoe UI', sans-serif; text-align: center; padding: 40px; margin: 0; }
+        h1 { font-weight: 300; margin-bottom: 40px; }
+
+        /* 礼物卡片：悬停变深 */
+        .card { 
+            background: var(--card); padding: 30px; border-radius: 16px; 
+            max-width: 450px; margin: 25px auto; border: 1px solid #334155; 
+            cursor: pointer; transition: all 0.3s ease; text-align: left;
+        }
+        .card:hover { background: #0b1120; border-color: var(--accent); transform: translateY(-5px); }
+        
+        .price-tag { color: var(--accent); font-weight: bold; margin-top: 10px; display: block; }
+        .details-text { margin-top: 15px; color: var(--accent); font-weight: bold; opacity: 0; transition: 0.3s; text-align: center; }
+        .card:hover .details-text { opacity: 1; }
+
+        /* 认领后的状态 */
+        .claimed { opacity: 0.3; filter: grayscale(1); pointer-events: none; }
+
+        /* 弹窗样式 */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 100; }
+        .modal-content { background: var(--card); margin: 5% auto; padding: 30px; border-radius: 20px; width: 85%; max-width: 450px; border: 1px solid var(--accent); text-align: center; }
+        .modal-img { width: 100%; border-radius: 12px; margin: 20px 0; max-height: 300px; object-fit: contain; background: white; }
+        .btn-claim { background: #10b981; color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 16px; width: 100%; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>🎂 17th Birthday Wishlist</h1>
+
+    <div id="gift-keyboard" class="card" onclick="openModal('gift-keyboard', 'ASUS ROG Azoth 96 HE', '96% 磁轴键盘，支持 Rapid Trigger 和 Speed Tap。', 'keyboard.png', '$300')">
+        <h3>ASUS ROG Azoth 96 HE</h3>
+        <p>Notes: Magnetic Switch, Rapid Trigger, OLED Screen</p>
+        <span class="price-tag">Price: $300 (Before Tax)</span>
+        <div class="details-text">Click for details</div>
+    </div>
+
+    <div id="gift-mouse" class="card" onclick="openModal('gift-mouse', 'Logitech PRO X2 SUPERSTRIKE', '仅重 61g 的超轻量化设计，极速响应，FPS 职业级游戏办公鼠标。', 'mouse.png', '$179')">
+        <h3>Logitech PRO X2 SUPERSTRIKE Lightspeed</h3>
+        <p>Notes: 61g, Lightweight highly responsive mouse</p>
+        <span class="price-tag">Price: $179 (Before Tax)</span>
+        <div class="details-text">Click for details</div>
+    </div>
+
+    <div id="gift-headset" class="card" onclick="openModal('gift-headset', 'ASUS ROG Kithara Headphones', 'ROG 旗舰级开放式有线耳机，兼顾顶级游戏音频与发烧级音乐体验。', 'headset.png', '$299')">
+        <h3>ASUS ROG Kithara Headphones</h3>
+        <p>Notes: ROG Headset for best music and gaming experience</p>
+        <span class="price-tag">Price: $299 (Before Tax)</span>
+        <div class="details-text">Click for details</div>
+    </div>
+
+    <div id="gift-shoes" class="card" onclick="openModal('gift-shoes', 'Nike Phantom 6 Low Elite Haaland', 'Erling Haaland 联名限定款，提供极致的触球感与爆发力。', 'shoes.png', '$270')">
+        <h3>Nike Phantom 6 Low Elite "Erling Haaland"</h3>
+        <p>Notes: M9 / W10.5 Erling Haaland</p>
+        <span class="price-tag">Price: $270 (Before Tax)</span>
+        <div class="details-text">Click for details</div>
+    </div>
+
+    <div id="gift-armsleeve" class="card" onclick="openModal('gift-armsleeve', 'Arm sleeve', '轻便舒适的臂套，适合日常佩戴。', 'armsleeve.png', '$20')">
+        <h3>Arm sleeve</h3>
+        <p>Notes: Less friction between the skin and the desktop</p>
+        <span class="price-tag">Price: $19.9 (Before Tax)</span>
+        <div class="details-text">Click for details</div>
+    </div>
+
+    <div id="gift-applewatch" class="card" onclick="openModal('gift-applewatch', 'Apple Watch', 'Apple Watch Series 8, Aluminum , Space Gray, 46mm, GPS + Cellular, Textile with black Nike Sport Loop', 'applewatch.png', '$399')">
+        <h3>Apple Watch</h3>
+        <p>Notes: Series 8 with advanced health monitoring</p>
+        <span class="price-tag">Price: $529 (Before Tax)</span>
+        <div class="details-text">Click for details</div>
+    </div>
+
+    <div id="gift-Mclaren" class="card" onclick="openModal('gift-Mclaren', 'McLaren 720S', '限量版迈凯伦 720S，性能与美学的完美结合。', 'mclaren.png', '$3,299,996')">
+        <h3>McLaren 720S</h3>
+        <p>Notes: Limited Edition, High Performance</p>
+        <span class="price-tag">Price: $3,299,996 (Before Tax)</span>
+        <div class="details-text">Click for details</div>
+    </div>
+
+    <div id="itemModal" class="modal" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <h2 id="m-title"></h2>
+        <img id="m-img" class="modal-img" src="" alt="图片加载失败">
+        <p id="m-desc" style="color: #94a3b8; line-height: 1.6;"></p>
+        <button class="btn-claim" onclick="confirmClaim()">认领这个礼物</button>
+        <div style="margin-top: 15px; cursor: pointer; color: #64748b;" onclick="closeModal()">[ 取消返回 ]</div>
+    </div>
+</div>
+
+    <script>
+        let currentId = '';
+
+        // 页面加载时向服务器请求状态
+        window.onload = async () => {
+    try {
+        const res = await fetch('/status');
+        const data = await res.json();
+        for (let id in data) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.add('claimed');
+                // 修改这一行：只显示“已被认领”，不显示 (By: ${data[id].user})
+                el.querySelector('.details-text').innerText = `此礼物已被认领`;
+                el.querySelector('.details-text').style.opacity = "1";
+            }
+        }
+    } catch (e) {
+        console.log("初始化失败");
+    }
+};
+        function openModal(id, title, desc, img, price) {
+            currentId = id;
+            document.getElementById('m-title').innerText = title;
+            document.getElementById('m-desc').innerHTML = `<span style="color:#38bdf8; font-size:1.2em; font-weight:bold;">${price}</span><br><br>${desc}`;
+            document.getElementById('m-img').src = img;
+            document.getElementById('itemModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('itemModal').style.display = 'none';
+        }
+
+        async function confirmClaim() {
+            let userName = prompt("请输入你的名字（或留空匿名）：");
+            if (userName === null) return; 
+
+            const res = await fetch('/claim', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ giftId: currentId, userName: userName })
+            });
+
+            if (res.ok) {
+                alert("认领成功！");
+                location.reload();
+            } else {
+                alert("认领失败，可能已被手快的小伙伴领走了。");
+            }
+        }
+
+        function goAdmin() {
+            const pwd = prompt("请输入管理员密码：");
+            if(pwd) {
+                // 跳转到新的管理面板
+                window.location.href = `/admin-panel?password=${pwd}`;
+            }
+        }
+    </script>
+
+    <footer style="margin-top: 50px; padding: 20px; color: #334155; font-size: 12px;">
+        &copy; 2026 Tim's Wishlist 
+        <span style="cursor: pointer;" onclick="goAdmin()">.</span>
+    </footer>
+
+</body>
+</html>
